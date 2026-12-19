@@ -1,4 +1,4 @@
-package de.finn.itemmagnetmod2;
+package de.finn.itemmagnetmod;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.Item;
 
 public final class ModItems {
     public static final ResourceKey<Item> ITEM_MAGNET_KEY =
-            ResourceKey.create(Registries.ITEM, ItemMagnetMod2.id("item_magnet"));
+            ResourceKey.create(Registries.ITEM, ItemMagnetMod.id("item_magnet"));
 
     public static final Item ITEM_MAGNET = Registry.register(
             BuiltInRegistries.ITEM,

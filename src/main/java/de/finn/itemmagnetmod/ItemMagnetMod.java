@@ -1,11 +1,11 @@
-package de.finn.itemmagnetmod2;
+package de.finn.itemmagnetmod;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ItemMagnetMod2 implements ModInitializer {
+public class ItemMagnetMod implements ModInitializer {
     public static final String MOD_ID = "itemmagnetmod2";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 

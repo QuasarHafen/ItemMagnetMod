@@ -1,4 +1,4 @@
-package de.finn.itemmagnetmod2;
+package de.finn.itemmagnetmod;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;
@@ -10,7 +10,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 public final class ModComponents {
     public static final DataComponentType<Boolean> MAGNET_ACTIVE = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
-            ItemMagnetMod2.id("magnet_active"),
+            ItemMagnetMod.id("magnet_active"),
             DataComponentType.<Boolean>builder()
                     .persistent(Codec.BOOL)
                     .networkSynchronized(ByteBufCodecs.BOOL)

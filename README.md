@@ -1,8 +1,8 @@
-# Item Magnet Mod 2 (Fabric 26.3)
+# Item Magnet Mod (Fabric 26.3)
 
 Ein Item-Magnet, der Items auf dem Boden zum Spieler zieht. Port der Forge-1.21.11-Version (1.3.0) auf Fabric für Minecraft 26.3.
 
-- Mod-ID: `itemmagnetmod2`, Version 2.0.0, Lizenz MIT
+- Mod-ID: `itemmagnetmod`, Version 2.0.0, Lizenz MIT
 - Muss auf Server **und** Client installiert sein (neues Item)
 - Benötigt Fabric API
 
@@ -12,23 +12,24 @@ Ein Item-Magnet, der Items auf dem Boden zum Spieler zieht. Port der Forge-1.21.
 - Er wirkt in der **Haupt- oder Nebenhand** (per Config auch im ganzen Inventar).
 - **Schleichen** pausiert ihn, damit man Items wegwerfen kann. Frisch weggeworfene Items werden ohnehin erst nach der normalen Aufheb-Verzögerung angezogen.
 - Kreativ-Tab: Werkzeuge & Hilfsmittel
-- Befehl: `/give @s itemmagnetmod2:item_magnet`
+- Befehl: `/give @s itemmagnetmod:item_magnet`
 
 ## Rezept
 
-```
+``` text
 R . R
 I . I
 I I I
 ```
+
 R = Redstone, I = Eisenbarren
 
-## Config (`config/itemmagnetmod2.json`)
+## Config (`config/itemmagnetmod.json`)
 
 Wird beim ersten Start angelegt. Auf dem Server zählt die Server-Config.
 
 | Option | Standard | Bedeutung |
-|---|---|---|
+| --- | --- | --- |
 | `range` | 6.0 | Reichweite in Blöcken (1–32) |
 | `strength` | 0.35 | Zuggeschwindigkeit in Blöcken pro Tick (0.05–2) |
 | `onlyInHand` | true | nur in Haupt-/Nebenhand wirksam |
@@ -43,7 +44,7 @@ $env:JAVA_HOME = "$env:USERPROFILE\.jdks\jdk-25.0.5.1+2"
 .\gradlew.bat build
 ```
 
-Die Jar liegt danach in `build\libs\itemmagnetmod2-2.0.0.jar`.
+Die Jar liegt danach in `build\libs\itemmagnetmod-2.0.0.jar`.
 
 ## Änderungen gegenüber der Forge-Version
 
@@ -51,6 +52,6 @@ Die Jar liegt danach in `build\libs\itemmagnetmod2-2.0.0.jar`.
 - Wirkung hängt jetzt wirklich von der Hand ab (`EquipmentSlot` in `inventoryTick`)
 - Crafting-Rezept
 - Config für Reichweite, Stärke usw. statt der unbenutzten MDK-Vorlage
-- Zustand als eigene Data Component `itemmagnetmod2:magnet_active` statt `CUSTOM_DATA`
+- Zustand als eigene Data Component `itemmagnetmod:magnet_active` statt `CUSTOM_DATA`
 - Partikel gedrosselt (alle 4 Ticks, max. 8 Items)
 - Fest eingebaute Chat-Begrüßung entfernt

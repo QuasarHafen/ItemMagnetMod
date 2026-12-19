@@ -1,4 +1,4 @@
-package de.finn.itemmagnetmod2;
+package de.finn.itemmagnetmod;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;

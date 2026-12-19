@@ -1,4 +1,4 @@
-package de.finn.itemmagnetmod2;
+package de.finn.itemmagnetmod;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -36,7 +36,7 @@ public final class MagnetConfig {
     }
 
     public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve(ItemMagnetMod2.MOD_ID + ".json");
+        Path file = FabricLoader.getInstance().getConfigDir().resolve(ItemMagnetMod.MOD_ID + ".json");
         try {
             if (Files.exists(file)) {
                 try (Reader reader = Files.newBufferedReader(file)) {
@@ -50,7 +50,7 @@ public final class MagnetConfig {
                 GSON.toJson(instance, writer);
             }
         } catch (IOException | RuntimeException e) {
-            ItemMagnetMod2.LOGGER.error("Konnte {} nicht laden, nutze Standardwerte", file, e);
+            ItemMagnetMod.LOGGER.error("Konnte {} nicht laden, nutze Standardwerte", file, e);
             instance = new MagnetConfig();
         }
     }
