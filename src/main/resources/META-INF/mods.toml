@@ -1,10 +1,10 @@
 modLoader="javafml"
-loaderVersion="[64,)"
+loaderVersion="${forge_range}"
 license="MIT"
 
 [[mods]]
 modId="itemmagnet"
-version="1.0.0"
+version="${version}"
 displayName="Item Magnet Mod"
 authors="Finn"
 description="Ein Magnet, der Items im Umkreis von 6 Blöcken zum Spieler zieht, solange er in der Hand gehalten wird."
@@ -12,13 +12,13 @@ description="Ein Magnet, der Items im Umkreis von 6 Blöcken zum Spieler zieht, 
 [[dependencies.itemmagnet]]
     modId="forge"
     mandatory=true
-    versionRange="[64,)"
+    versionRange="${forge_range}"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.itemmagnet]]
     modId="minecraft"
     mandatory=true
-    versionRange="[26.1.2,26.2)"
+    versionRange="${minecraft_range}"
     ordering="NONE"
     side="BOTH"

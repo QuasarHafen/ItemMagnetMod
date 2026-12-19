@@ -9,7 +9,18 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.0.0'
+// Minecraft-Version waehlen: ./gradlew build -Pmc=26.4  (Standard steht in gradle.properties)
+def mcTarget = project.property('mc').toString()
+def versionFile = file("versions/${mcTarget}.properties")
+if (!versionFile.exists()) {
+    throw new GradleException("Unbekannte Minecraft-Version '${mcTarget}'. Vorhanden: " +
+            file('versions').list().collect { it - '.properties' }.sort().join(', '))
+}
+def mcProps = new Properties()
+versionFile.withInputStream { mcProps.load(it) }
+
+version = "${project.mod_version}+forge-${mcTarget}"
+base { archivesName = 'itemmagnet' }
 group = 'com.finn'
 
 // Mojang ships Java 25 to end users in 26.1+, so your mod should target Java 25.
@@ -51,8 +62,15 @@ repositories {
 }
 
 dependencies {
-    implementation minecraft.dependency('net.minecraftforge:forge:26.1.2-64.0.9')
+    implementation minecraft.dependency("net.minecraftforge:forge:${mcProps.forge_version}")
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.1'
+}
+
+processResources {
+    def expandProps = [version: project.version, minecraft_range: mcProps.minecraft_range,
+                       forge_range: mcProps.forge_range]
+    inputs.properties expandProps
+    filesMatching('META-INF/mods.toml') { expand expandProps }
 }
 
 tasks.withType(JavaCompile).configureEach {
