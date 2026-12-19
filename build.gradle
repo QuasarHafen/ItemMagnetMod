@@ -12,6 +12,9 @@ if (!versionFile.exists()) {
 def mcProps = new Properties()
 versionFile.withInputStream { mcProps.load(it) }
 
+// Versionsabhaengiger Code (z. B. umbenannte Felder) liegt in src/compat/<compat>/java
+sourceSets.main.java.srcDir("src/compat/${mcProps.compat}/java")
+
 version = "${project.mod_version}+fabric-${mcTarget}"
 group = project.maven_group
 base { archivesName = project.archives_base_name }

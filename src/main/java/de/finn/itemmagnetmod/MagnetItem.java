@@ -1,5 +1,6 @@
 package de.finn.itemmagnetmod;
 
+import de.finn.itemmagnetmod.compat.EntitySync;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -100,7 +101,7 @@ public class MagnetItem extends Item {
             if (distSq > rangeSq || distSq < 0.36) continue; // ausserhalb oder schon am Spieler
 
             item.setDeltaMovement(diff.normalize().scale(cfg.strength));
-            item.syncVelocity = true; // Bewegung sofort an die Clients schicken
+            EntitySync.syncVelocity(item); // Bewegung sofort an die Clients schicken
             pulled++;
 
             if (particleTick && withParticles < 8) {
