@@ -1,0 +1,141 @@
+name: Publish
+
+# Manuell starten: Actions -> Publish -> Run workflow
+# Baut Fabric und Forge fuer alle Minecraft-Versionen und laedt sie hoch:
+#   - Modrinth   (wenn Variable MODRINTH_ID und Secret MODRINTH_TOKEN gesetzt sind)
+#   - CurseForge (wenn Variable CURSEFORGE_ID und Secret CURSEFORGE_TOKEN gesetzt sind)
+#   - GitHub-Release mit dem angegebenen Tag (alte Jars werden ersetzt)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release-Tag, z. B. v2.0.0'
+        required: true
+        default: 'v2.0.0'
+      version_type:
+        description: 'Art der Version'
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      update_github_release:
+        description: 'Jars im GitHub-Release ersetzen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: ${{ matrix.loader }} ${{ matrix.mc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        loader: [fabric, forge]
+        mc: ['26.1', '26.2', '26.3', '26.4']
+        include:
+          - { loader: fabric, mc: '26.1', game_versions: "26.1\n26.1.1\n26.1.2" }
+          - { loader: fabric, mc: '26.2', game_versions: "26.2" }
+          - { loader: fabric, mc: '26.3', game_versions: "26.3" }
+          - { loader: fabric, mc: '26.4', game_versions: "26.4\n26.4.1" }
+          - { loader: forge,  mc: '26.1', game_versions: "26.1.2" }
+          - { loader: forge,  mc: '26.2', game_versions: "26.2" }
+          - { loader: forge,  mc: '26.3', game_versions: "26.3" }
+          - { loader: forge,  mc: '26.4', game_versions: "26.4.1" }
+          - { loader: fabric,
+              dependencies: "fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}" }
+          - { loader: forge, dependencies: "" }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.loader }}
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build -Pmc=${{ matrix.mc }}
+          ls -la build/libs
+
+      - name: Version auslesen
+        id: meta
+        run: |
+          jar=$(ls build/libs/*.jar | grep -vE -- '-(dev|sources|javadoc)\.jar$' | head -1)
+          version=$(basename "$jar" .jar | sed 's/^itemmagnetmod-//')
+          echo "jar=$jar" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Jar: $jar  Version: $version"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.loader }}-${{ matrix.mc }}
+          path: ${{ steps.meta.outputs.jar }}
+
+      - name: Modrinth
+        if: vars.MODRINTH_ID != ''
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: ${{ steps.meta.outputs.jar }}
+          name: Item Magnet ${{ steps.meta.outputs.version }}
+          version: ${{ steps.meta.outputs.version }}
+          version-type: ${{ inputs.version_type }}
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: none
+          dependencies: ${{ matrix.dependencies }}
+          java: 25
+          changelog: Siehe https://github.com/${{ github.repository }}/releases/tag/${{ inputs.tag }}
+
+      - name: CurseForge
+        if: vars.CURSEFORGE_ID != ''
+        uses: Kira-NT/mc-publish@v3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: ${{ steps.meta.outputs.jar }}
+          name: Item Magnet ${{ steps.meta.outputs.version }}
+          version: ${{ steps.meta.outputs.version }}
+          version-type: ${{ inputs.version_type }}
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: none
+          dependencies: ${{ matrix.dependencies }}
+          java: 25
+          changelog: Siehe https://github.com/${{ github.repository }}/releases/tag/${{ inputs.tag }}
+
+  github-release:
+    needs: publish
+    if: always() && inputs.update_github_release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jar-*
+          merge-multiple: true
+          path: jars
+      - name: Jars im Release ersetzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la jars
+          count=$(ls jars/*.jar | wc -l)
+          if [ "$count" -ne 8 ]; then
+            echo "::error::Nur $count von 8 Jars gebaut - Release wird nicht veraendert."
+            exit 1
+          fi
+          for asset in $(gh release view "${{ inputs.tag }}" --json assets --jq '.assets[].name | select(endswith(".jar"))'); do
+            gh release delete-asset "${{ inputs.tag }}" "$asset" --yes
+          done
+          gh release upload "${{ inputs.tag }}" jars/*.jar
