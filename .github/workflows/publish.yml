@@ -81,7 +81,7 @@ jobs:
           path: ${{ steps.meta.outputs.jar }}
 
       - name: Modrinth
-        if: vars.MODRINTH_ID != ''
+        if: vars.MODRINTH_ID != 'jRcjpp0S'
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: ${{ vars.MODRINTH_ID }}
@@ -98,7 +98,7 @@ jobs:
           changelog: Siehe https://github.com/${{ github.repository }}/releases/tag/${{ inputs.tag }}
 
       - name: CurseForge
-        if: vars.CURSEFORGE_ID != ''
+        if: vars.CURSEFORGE_ID != '1585092'
         uses: Kira-NT/mc-publish@v3
         with:
           curseforge-id: ${{ vars.CURSEFORGE_ID }}
