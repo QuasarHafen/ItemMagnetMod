@@ -1,5 +1,7 @@
 package com.finn.itemmagnet;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -7,11 +9,17 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class MagnetItem extends Item {
+
+    public static final double REICHWEITE = 6.0;      // Radius in Blöcken
+    public static final double GESCHWINDIGKEIT = 0.25; // Blöcke pro Tick
 
     public MagnetItem(Properties properties) {
         super(properties);
@@ -26,11 +34,8 @@ public class MagnetItem extends Item {
 
         if (inHand && entity instanceof Player player && !player.isSpectator()) {
 
-            double reichweite = 6.0; // Radius von 6 Blöcken
-            double geschwindigkeit = 0.25;
-
             // Eine unsichtbare Box um den Spieler herum
-            AABB suchBox = player.getBoundingBox().inflate(reichweite);
+            AABB suchBox = player.getBoundingBox().inflate(REICHWEITE);
 
             // Alle Items auf dem Boden innerhalb dieser Box finden
             List<ItemEntity> gefundeneItems = level.getEntitiesOfClass(ItemEntity.class, suchBox);
@@ -46,11 +51,23 @@ public class MagnetItem extends Item {
                     // Liegt das Item schon am Spieler, nicht mehr ziehen (sonst Division durch 0)
                     if (abstand.lengthSqr() < 0.25) continue;
 
-                    itemEntity.setDeltaMovement(abstand.normalize().scale(geschwindigkeit));
+                    itemEntity.setDeltaMovement(abstand.normalize().scale(GESCHWINDIGKEIT));
                     itemEntity.syncVelocity = true; // Bewegung sofort an die Clients schicken
                 }
             }
         }
         super.inventoryTick(stack, level, entity, slot);
+    }
+
+    // Text, der beim Drüberfahren mit der Maus erscheint
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+                                Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("tooltip.itemmagnet.description")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable("tooltip.itemmagnet.range", (int) REICHWEITE)
+                .withStyle(ChatFormatting.BLUE));
+        tooltip.accept(Component.translatable("tooltip.itemmagnet.hint")
+                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 }

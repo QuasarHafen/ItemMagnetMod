@@ -1,3 +1,6 @@
 {
-  "item.itemmagnet.item_magnet": "Item Magnet"
+  "item.itemmagnet.item_magnet": "Item Magnet",
+  "tooltip.itemmagnet.description": "Pulls items on the ground towards you",
+  "tooltip.itemmagnet.range": "Range: %s blocks",
+  "tooltip.itemmagnet.hint": "Works in main hand or off hand"
 }

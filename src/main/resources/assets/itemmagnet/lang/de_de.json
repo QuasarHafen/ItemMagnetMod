@@ -1,3 +1,6 @@
 {
-  "item.itemmagnet.item_magnet": "Item-Magnet"
+  "item.itemmagnet.item_magnet": "Item-Magnet",
+  "tooltip.itemmagnet.description": "Zieht Items auf dem Boden zu dir",
+  "tooltip.itemmagnet.range": "Reichweite: %s Blöcke",
+  "tooltip.itemmagnet.hint": "Wirkt in der Haupt- oder Nebenhand"
 }
