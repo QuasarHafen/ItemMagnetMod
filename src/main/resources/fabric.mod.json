@@ -4,16 +4,20 @@
   "version": "${version}",
   "name": "Item Magnet Mod 2",
   "description": "Ein Magnet, der Items im Umkreis zum Spieler zieht. Rechtsklick schaltet ihn an und aus.",
-  "authors": ["Finn"],
+  "authors": [
+    "Finn"
+  ],
   "license": "MIT",
   "icon": "assets/itemmagnetmod2/textures/item/item_magnet.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["de.finn.itemmagnetmod2.ItemMagnetMod2"]
+    "main": [
+      "de.finn.itemmagnetmod.ItemMagnetMod"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.4",
-    "minecraft": ">=26.3",
+    "minecraft": "${minecraft_range}",
     "java": ">=25",
     "fabric-api": "*"
   }

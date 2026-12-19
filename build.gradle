@@ -2,20 +2,31 @@ plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-version = project.mod_version
+// Minecraft-Version waehlen: ./gradlew build -Pmc=26.4  (Standard steht in gradle.properties)
+def mcTarget = project.property('mc').toString()
+def versionFile = file("versions/${mcTarget}.properties")
+if (!versionFile.exists()) {
+    throw new GradleException("Unbekannte Minecraft-Version '${mcTarget}'. Vorhanden: " +
+            file('versions').list().collect { it - '.properties' }.sort().join(', '))
+}
+def mcProps = new Properties()
+versionFile.withInputStream { mcProps.load(it) }
+
+version = "${project.mod_version}+fabric-${mcTarget}"
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 
 dependencies {
     // Ab 26.1 ist Minecraft nicht mehr obfuskiert: keine Mappings noetig
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:${mcProps.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${mcProps.fabric_api_version}"
 }
 
 processResources {
-    inputs.property "version", project.version
-    filesMatching("fabric.mod.json") { expand "version": project.version }
+    def expandProps = [version: project.version, minecraft_range: mcProps.minecraft_range]
+    inputs.properties expandProps
+    filesMatching("fabric.mod.json") { expand expandProps }
 }
 
 java {
