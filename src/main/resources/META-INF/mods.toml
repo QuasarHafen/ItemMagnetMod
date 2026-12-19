@@ -1,34 +1,22 @@
-# See https://docs.minecraftforge.net/en/1.21.x/gettingstarted/modfiles/#modstoml
-# There are lots of things you can do with the mods.toml, and not all fields are included with this MDK
-# References: https://github.com/MinecraftForge/MDKExamples
-
 modLoader="javafml"
 loaderVersion="[64,)"
-license="All Rights Reserved"
-#issueTrackerURL="https://github.com/MyOrganization/MyMod/" #optional
-#clientSideOnly=true #optional, default=false
+license="MIT"
 
 [[mods]]
-modId="lanparty"
+modId="itemmagnet"
 version="1.0.0"
-displayName="LAN-Party Schulserver Mod"
-#updateJSONURL="https://example.com/updates.json" #optional
-#displayURL="https://example.com/" #optional
-#logoFile="examplemod.png" #optional
-#credits="" #optional
-authors="YourNameHere, OtherNameHere" #optional
-#displayTest="MATCH_VERSION" #optional, default=MATCH_VERSION when not clientSideOnly, else IGNORE_ALL_VERSION
+displayName="Item Magnet Mod"
+authors="Finn"
+description="Ein Magnet, der Items im Umkreis von 6 Blöcken zum Spieler zieht, solange er in der Hand gehalten wird."
 
-description="Ein erster Test-Mod für unser Minecraft-LAN-Party-Projekt."
-
-[[dependencies.lanparty]]
+[[dependencies.itemmagnet]]
     modId="forge"
     mandatory=true
     versionRange="[64,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.lanparty]]
+[[dependencies.itemmagnet]]
     modId="minecraft"
     mandatory=true
     versionRange="[26.1.2,26.2)"

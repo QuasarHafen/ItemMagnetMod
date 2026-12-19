@@ -1,8 +1,0 @@
-/**
- * 
- */
-/**
- * 
- */
-module minecraft_mod {
-}
