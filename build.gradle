@@ -23,7 +23,7 @@ versionFile.withInputStream { mcProps.load(it) }
 sourceSets.main.java.srcDir("src/compat/${mcProps.compat}/java")
 
 version = "${project.mod_version}+forge-${mcTarget}"
-base { archivesName = 'itemmagnet' }
+base { archivesName = 'itemmagnetmod' }
 group = 'com.finn'
 
 // Mojang ships Java 25 to end users in 26.1+, so your mod should target Java 25.
