@@ -1,5 +1,6 @@
 package com.finn.itemmagnet;
 
+import com.finn.itemmagnet.compat.EntitySync;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -52,7 +53,7 @@ public class MagnetItem extends Item {
                     if (abstand.lengthSqr() < 0.25) continue;
 
                     itemEntity.setDeltaMovement(abstand.normalize().scale(GESCHWINDIGKEIT));
-                    itemEntity.syncVelocity = true; // Bewegung sofort an die Clients schicken
+                    EntitySync.syncVelocity(itemEntity); // Bewegung sofort an die Clients schicken
                 }
             }
         }
