@@ -1,0 +1,9 @@
+{
+  "item.itemmagnetmod2.item_magnet": "Item-Magnet",
+  "tooltip.itemmagnetmod2.range": "Reichweite: %s Blöcke",
+  "tooltip.itemmagnetmod2.active": "Aktiv",
+  "tooltip.itemmagnetmod2.inactive": "Inaktiv",
+  "tooltip.itemmagnetmod2.hint": "Rechtsklick: an/aus · Schleichen: Pause",
+  "message.itemmagnetmod2.on": "Magnet an",
+  "message.itemmagnetmod2.off": "Magnet aus"
+}

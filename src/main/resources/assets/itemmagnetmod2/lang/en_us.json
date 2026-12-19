@@ -1,0 +1,9 @@
+{
+  "item.itemmagnetmod2.item_magnet": "Item Magnet",
+  "tooltip.itemmagnetmod2.range": "Range: %s blocks",
+  "tooltip.itemmagnetmod2.active": "Active",
+  "tooltip.itemmagnetmod2.inactive": "Inactive",
+  "tooltip.itemmagnetmod2.hint": "Right-click: on/off · Sneak: pause",
+  "message.itemmagnetmod2.on": "Magnet on",
+  "message.itemmagnetmod2.off": "Magnet off"
+}
